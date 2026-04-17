@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!--para crear el formulario-->
+    <h1>Museo</h1>
+
+    <button onclick="mostrarCuadro(0)">Guernica</button>
+    <button onclick="mostrarCuadro(1)">La noche estrellada</button>
+    <button onclick="mostrarCuadro(2)">La Mona Lisa</button>
+
+    <form action=""></form>
+    <p><label for="">Título: <input type="text" id="titulo" name="titulo"> </label></p>
+    <p><label for="">Autor: <input type="text" id="autor" name="autor"> </label></p>
+    <p><label for="">Año: <input type="number" id="año" name="año"> </label></p>
+    <p><label for="">Museo: <input type="text" id="museo" name="museo"> </label></p>
+    <p><label for="">Expuesto: <input type="checkbox" id="expuesto" name="expuesto"> </label></p>
+    <p><label for="">Colores predominantes: <input type="text" id="colores" name="colores"> </label></p>
+    
+    <script>
+    /*let miMuseo = {
+        titulo: "Guernica",
+        autor: "Pablo Picasso",
+        año: 1937,
+        museo: "Museo Reina Sofía",
+        enExposicion: true,
+        coloresPredominantes: ["azul","amarillo","blanco"]
+    }
+    alert (miMuseo.museo);
+    alert (miMuseo.coloresPredominantes[2]);*/ 
+    
+
+    fetch("miMuseo.json")
+    .then( response => response.json() )
+    .then( cuadro => {
+        //alert(cuadro[1].titulo) 
+        document.getElementById("titulo").value = cuadro[0].titulo
+        document.getElementById("autor").value = cuadro[0].autor
+        document.getElementById("año").value = cuadro[0].año
+        document.getElementById("museo").value = cuadro[0].museo
+        if (cuadro[0].enExposicion) {
+            document.getElementById("expuesto").setAttribute("checked","checked");
+        }
+        for ( i=0; i<cuadro[0].colores.length; i++ ){
+            if (i==cuadro[0].colores.length -1 ) {
+                document.getElementById("colores").value += cuadro[0].colores[i]
+            }else {document.getElementById("colores").value += cuadro[0].colores[i] + ","}
+            
+            
+        }
+    });
+
+    
+    </script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+[ {
+    "titulo": "Guernica",
+    "autor": "Pablo Picasso",
+    "año": 1937,
+    "museo": "Museo Reina Sofía",
+    "enExposicion": true,
+    "colores": ["gris","blanco","negro"]
+
+
+},
+{
+    "titulo": "La noche estrellada",
+    "autor": "Vincent van Gogh",
+    "año": 1889,
+    "museo": "Museo de Arte Moderno",
+    "enExposicion": true,
+    "colores": ["azul","amarillo","blanco"]
+
+
+},
+{
+    "titulo": "La Mona Lisa",
+    "autor": "Leonardo da Vinci",
+    "año": 1503,
+    "museo": "Museo del Louvre",
+    "enExposicion": false,
+    "colores": ["marrón","verde","amarillo"]
+
+
+} ]
